@@ -1,0 +1,517 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Roboto;
+}
+
+header h1{
+    background-color: #121212;
+    border-bottom: #0c0c0c 2px solid;
+    text-align: center;
+}
+
+.navLinks{
+    text-decoration: none;
+    color: inherit;
+}
+
+body{
+    background-color: #161616;
+    color: white;
+}
+
+.toggleMenu {
+    position: relative;
+}
+
+.menu-toggle {
+    background: none;
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.toggleMenu nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgb(30, 30, 30);
+    border: #494949 1px solid;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.toggleMenu nav.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toggleMenu nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navLinks{
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    transition: all 0.5s ease;
+    border-radius: 4px;
+}
+
+.navLinks:hover {
+    background: #111111;
+    border: #252525 1px solid;
+}
+
+.scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 12px 16px;
+    background-color: #1e1d21;
+    width: fit-content;
+    max-width: 95%;
+    border-radius: 16px;
+    margin: 20px auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border: 2px solid #111112;
+}
+
+.scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.weekArrow{
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border: #101010 1.5px solid;
+    border-radius: 50%;
+    background-color: #1a1a1a;
+    color: white;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.weekArrow:hover{
+    background: transparent;
+    border-color: rgb(159, 156, 156);
+}
+
+.weekArrow:active{
+    background-color: #0c0c0c;
+}
+
+.weekNav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow-x: auto;
+}
+
+.dayCard {
+    background-color: #2a292e;
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-align: center;
+    min-width: 65px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1.5px solid transparent;
+}
+
+.dayCard:hover {
+    background-color: #363539;
+    transform: translateY(-2px);
+}
+
+.dayName {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.dayNum {
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+}
+
+.dayCard.active {
+    background: linear-gradient(135deg, #458bdb 0%, #3a7bc8 100%);
+    border-color: #5a9be8;
+    box-shadow: 0 4px 15px rgba(69, 139, 219, 0.3);
+}
+
+.dayCard.active .dayName {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.dayCard.active:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(69, 139, 219, 0.4);
+}
+
+.dayCard.today:not(.active) {
+    border-color: #3972b3;
+}
+
+.dayCard.today:not(.active) .dayNum::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: #458bdb;
+    border-radius: 50%;
+    margin: 6px auto 0;
+}
+
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #302f34;
+    border: #101010 2px solid;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+#taskList li span {
+    flex-grow: 1;
+}
+
+#taskList li span .task-text {
+    position: relative;
+    display: inline;
+}
+
+#taskList li span .task-text::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width 0.5s ease;
+}
+
+#taskList li span.completed .task-text::after {
+    width: 100%;
+}
+
+#taskList li span.completed {
+    opacity: 0.5;
+    transition: opacity 0.5s ease;
+}
+
+#taskList li div {
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#taskList li:hover div {
+    opacity: 1;
+}
+
+#taskList li button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+}
+
+#addtask-btn {
+    position: fixed;
+    bottom: 60px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: #458bdb;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+#addtask-btn:hover {
+    background: #357ab8;
+}
+
+#addtask-btn:active{
+    transform: scale(0.95);
+    background-color: #519ada;
+}
+
+.repeat-picker, .day-picker {
+    margin-bottom: 15px;
+}
+
+.repeat-picker label, .day-picker label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #888;
+}
+
+.repeat-picker select {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #161616;
+    color: white;
+    cursor: pointer;
+    outline: none;
+}
+
+.day-options {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.day-btn {
+    padding: 8px 12px;
+    border: 2px solid #333;
+    border-radius: 6px;
+    background: #161616;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.day-btn:hover {
+    border-color: #458bdb;
+    background: #252525;
+}
+
+.day-btn:active {
+    transform: scale(0.95);
+}
+
+.day-btn.selected {
+    background: #458bdb;
+    border-color: #458bdb;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.daySection {
+    max-width: fit-content;
+    margin: 0 auto;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #131212;
+    border-top: #0c0c0c 2px solid;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 150;
+}
+
+.addtaskScreen {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #252525;
+    padding: 30px;
+    border-radius: 12px;
+    z-index: 200;
+    min-width: 300px;
+}
+
+.addtaskScreen h2 {
+    margin-bottom: 15px;
+}
+
+.addtaskScreen input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    background: #161616;
+    color: white;
+    outline: transparent;
+}
+
+.addtaskScreen button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+#saveTask-btn {
+    background: #458bdb;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+#saveTask-btn:hover{
+    background: #357ab8;
+}
+
+#saveTask-btn:active{
+    transform: scale(0.95);
+    background-color: #498eca;
+}
+
+#closeTask-btn {
+    background: #444;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+#closeTask-btn:hover{
+    background-color: #363535;
+}
+
+#closeTask-btn:active{
+    transform: scale(0.95);
+    background-color: #414040;
+}
+
+.time-picker {
+    margin-bottom: 15px;
+}
+
+.time-picker label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #888;
+}
+
+.time-picker select {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #161616;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.time-picker select:hover {
+    background: #1a1a1a;
+}
+
+.custom-time {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.custom-time select {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #161616;
+    color: white;
+    cursor: pointer;
+}
+
+.custom-time span {
+    color: #888;
+}
+
+.sort-toggle {
+    margin-bottom: 15px;
+}
+
+#sortToggle {
+    background: #2a292e;
+    border: 1px solid #333;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+#sortToggle:hover {
+    background: #363539;
+}
+
+#sortToggle.active {
+    background: #458bdb;
+    border-color: #458bdb;
+}
+
+.today-btn {
+    display: block;
+    margin: 10px auto 0;
+    background: none;
+    border: 1px solid #458bdb;
+    color: #458bdb;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.today-btn:hover {
+    background: #458bdb;
+    color: white;
+}
